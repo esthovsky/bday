@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Amma</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a14ae32021.js" crossorigin="anonymous"></script>
+    
+    <!-- Google Fonts for romantic/elegant typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom styles and animations */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Lora', serif;
+            /* Added a deep vibrant gradient for a warmer feel */
+            background: radial-gradient(circle at center, #2d0b16 0%, #000000 100%);
+            background-attachment: fixed;
+            color: #e5e7eb; /* Light gray text */
+        }
+        
+        .font-heading {
+            font-family: 'Playfair Display', serif;
+        }
+
+        #falling-hearts-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Adjusted transparency and blur for a glassmorphism effect that shows the vibrant background */
+        main > section {
+            position: relative;
+            z-index: 1;
+            background-color: rgba(20, 5, 10, 0.5);
+            backdrop-filter: blur(10px);
+            margin-bottom: 2px;
+        }
+
+        #code-block {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 1.125rem;
+            line-height: 1.8rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 3s ease-out forwards;
+        }
+
+        #garden-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Polaroid styling */
+        .polaroid {
+            background: #fff;
+            padding: 1rem 1rem 1rem 1rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            display: inline-block;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.1);
+            position: relative;
+            width: 300px; 
+        }
+        
+        .polaroid:hover {
+            transform: scale(1.08) rotate(0deg) !important;
+            box-shadow: 0 15px 35px rgba(239, 68, 68, 0.3);
+            z-index: 10;
+        }
+
+        .polaroid img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            aspect-ratio: 1 / 1;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+    
+<!-- Hidden YouTube player for background atmosphere (MUTED) -->
+<iframe 
+    width="1" height="1"
+    src="https://www.youtube.com/embed/sFasgyjGdEE?autoplay=1&start=16&mute=1"
+    frameborder="0"
+    allow="autoplay; encrypted-media"
+    style="opacity:0; position:absolute;"
+></iframe>
+    
+    <!-- Fixed canvas for falling hearts background -->
+    <canvas id="falling-hearts-canvas"></canvas>
+
+    <main class="flex min-h-screen flex-col items-center">
+
+        <!-- Section 1: Hero -->
+        <section class="flex min-h-screen w-full flex-col items-center justify-center p-4 lg:flex-row lg:items-stretch">
+            <!-- Left side: Typing Text -->
+            <div class="flex w-full items-center justify-center p-6 lg:w-3/5">
+                <div id="code-block" class="text-left text-lg md:text-xl lg:px-10 font-medium"></div>
+            </div>
+            <!-- Right side: Flower Heart Animation -->
+            <div class="flex w-full flex-col items-center justify-center p-6 lg:w-2/5">
+                <div class="text-center">
+                    <div id="heart-container" class="relative flex items-center justify-center w-[300px] h-[300px] md:w-[400px] md:h-[400px]">
+                        <canvas id="garden-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Polaroid Memories -->
+        <section class="w-full py-24 px-8">
+            <div class="mx-auto max-w-6xl text-center">
+                <div class="flex flex-wrap justify-center items-center gap-8 lg:gap-16">
+                    
+                    <!-- Polaroid 1 -->
+                    <div class="polaroid" style="transform: rotate(-4deg);">
+                        <img src="img/img1.jpeg" alt="Memory 1" onerror="this.src='https://placehold.co/300x300/831843/FFFFFF?text=Amma+1'">
+                    </div>
+
+                    <!-- Polaroid 2 -->
+                    <div class="polaroid" style="transform: rotate(3deg);">
+                        <img src="img/img2.jpeg" alt="Memory 2" onerror="this.src='https://placehold.co/300x300/9d174d/FFFFFF?text=Amma+2'">
+                    </div>
+
+                    <!-- Polaroid 3 -->
+                    <div class="polaroid" style="transform: rotate(-2deg);">
+                        <img src="img/img3.jpeg" alt="Memory 3" onerror="this.src='https://placehold.co/300x300/be123c/FFFFFF?text=Amma+3'">
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer class="w-full text-center py-10 z-10 relative">
+        <p class="text-gray-300 text-lg font-medium">
+            Made with <i class="fas fa-heart text-red-500 animate-pulse"></i>, by Stephen
+        </p>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // --- FALLING HEARTS LOGIC ---
+        const heartsCanvas = document.getElementById('falling-hearts-canvas');
+        const heartsCtx = heartsCanvas.getContext('2d');
+        let hearts = [];
+
+        function resizeCanvas() {
+            heartsCanvas.width = window.innerWidth;
+            heartsCanvas.height = window.innerHeight;
+        }
+
+        function createHeart() {
+            return {
+                x: Math.random() * heartsCanvas.width,
+                y: Math.random() * heartsCanvas.height * -1 - 20,
+                size: Math.random() * 20 + 10,
+                speed: Math.random() * 0.8 + 0.4,
+                opacity: Math.random() * 0.4 + 0.2,
+            };
+        }
+
+        function drawHearts() {
+            heartsCtx.clearRect(0, 0, heartsCanvas.width, heartsCanvas.height);
+            hearts.forEach(heart => {
+                heartsCtx.fillStyle = `rgba(251, 113, 133, ${heart.opacity})`;
+                heartsCtx.beginPath();
+                heartsCtx.moveTo(heart.x, heart.y + heart.size / 4);
+                heartsCtx.bezierCurveTo(heart.x, heart.y, heart.x - heart.size / 2, heart.y, heart.x - heart.size / 2, heart.y + heart.size / 4);
+                heartsCtx.bezierCurveTo(heart.x - heart.size / 2, heart.y + heart.size / 2, heart.x, heart.y + heart.size, heart.x, heart.y + heart.size);
+                heartsCtx.bezierCurveTo(heart.x, heart.y + heart.size, heart.x + heart.size / 2, heart.y + heart.size / 2, heart.x + heart.size / 2, heart.y + heart.size / 4);
+                heartsCtx.bezierCurveTo(heart.x + heart.size / 2, heart.y, heart.x, heart.y, heart.x, heart.y + heart.size / 4);
+                heartsCtx.closePath();
+                heartsCtx.fill();
+            });
+        }
+
+        function updateHearts() {
+            for (let i = hearts.length - 1; i >= 0; i--) {
+                hearts[i].y += hearts[i].speed;
+                if (hearts[i].y > heartsCanvas.height) {
+                    hearts[i] = createHeart();
+                    hearts[i].y = -20;
+                }
+            }
+        }
+
+        function animateHearts() {
+            updateHearts();
+            drawHearts();
+            requestAnimationFrame(animateHearts);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        for (let i = 0; i < 45; i++) {
+            hearts.push(createHeart());
+        }
+        animateHearts();
+
+
+        // --- HERO SECTION: TYPEWRITER LOGIC ---
+        const codeBlock = document.getElementById('code-block');
+        const fullCode = [
+            'Happy Birthday, Amma.',
+            '',
+            'Today I just want to remind you how much you mean to me. Everything I have achieved in my life is because of you. All the values I carry, the confidence I have, and the person I have become are the result of your hard work, your sacrifices, and the way you raised me.',
+            '',
+            'Many people may not always see or understand the things you gave up for us, the countless small sacrifices you made quietly every day. But I see them. I know how much of yourself you have poured into our lives so that we could have better ones.',
+            '',
+            'You raised me in a way that I can stand anywhere, in front of anyone, without ever feeling ashamed of who I am. That is one of the greatest gifts a mother can give her child.',
+            '',
+            'I am always grateful for you, Amma — for your love, your strength, your patience, and everything you continue to do for us.',
+            '',
+            'I hope this year brings you the same happiness and love that you have always given to everyone around you.',
+            '',
+            'Happy Birthday. I love you so much.'
+        ];
+        let lineIndex = 0;
+        let charIndex = 0;
+
+        function typeWriter() {
+            if (lineIndex < fullCode.length) {
+                const currentLine = fullCode[lineIndex];
+                if (currentLine === '') {
+                     codeBlock.innerHTML += '<br>';
+                     lineIndex++;
+                     setTimeout(typeWriter, 500);
+                } else if (charIndex < currentLine.length) {
+                    codeBlock.innerHTML += currentLine.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeWriter, 30);
+                } else {
+                    codeBlock.innerHTML += '<br>';
+                    lineIndex++;
+                    charIndex = 0;
+                    setTimeout(typeWriter, 300);
+                }
+            } else {
+                setTimeout(startHeartAnimation, 500);
+            }
+        }
+        
+        typeWriter();
+
+        // --- HERO SECTION: IMAGE FLOWER HEART LOGIC ---
+        const gardenCanvas = document.getElementById('garden-canvas');
+        const gardenCtx = gardenCanvas.getContext('2d');
+        const gardenContainer = document.getElementById('heart-container');
+        
+        const flowerImage = new Image();
+        flowerImage.crossOrigin = "anonymous";
+        flowerImage.src = 'https://static.vecteezy.com/system/resources/previews/009/887/179/non_2x/white-flower-free-png.png';
+        
+        let heartPoints = [];
+        let drawingIndex = 0;
+        let animationFrameId;
+
+        function resizeGardenCanvas() {
+            const size = Math.min(gardenContainer.clientWidth, gardenContainer.clientHeight);
+            gardenCanvas.width = size;
+            gardenCanvas.height = size;
+            calculateHeartPoints();
+            redrawHeart();
+        }
+
+        function calculateHeartPoints() {
+            heartPoints = [];
+            const scale = gardenCanvas.width / 45;
+            const centerX = gardenCanvas.width / 2;
+            const centerY = gardenCanvas.height / 2;
+            
+            for (let angle = 0; angle <= 2 * Math.PI; angle += 0.05) {
+                const t = angle;
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                
+                heartPoints.push({
+                    x: centerX + x * scale,
+                    y: centerY + y * scale,
+                    size: Math.random() * 15 + 20,
+                    opacity: 0,
+                    rotation: Math.random() * 2 * Math.PI
+                });
+            }
+        }
+        
+        function startHeartAnimation() {
+            if (flowerImage.complete && flowerImage.naturalWidth > 0) {
+                calculateHeartPoints();
+                drawingIndex = 0;
+                if(animationFrameId) cancelAnimationFrame(animationFrameId);
+                animateHeartDrawing();
+            } else {
+                flowerImage.onload = () => {
+                    calculateHeartPoints();
+                    drawingIndex = 0;
+                    animateHeartDrawing();
+                };
+            }
+        }
+
+        function animateHeartDrawing() {
+            if (drawingIndex < heartPoints.length) {
+                const p = heartPoints[drawingIndex];
+                let currentOpacity = 0;
+                const fadeIn = () => {
+                    if (currentOpacity < 1) {
+                        currentOpacity += 0.12;
+                        p.opacity = currentOpacity;
+                        redrawHeart();
+                        animationFrameId = requestAnimationFrame(fadeIn);
+                    } else {
+                         p.opacity = 1;
+                         redrawHeart();
+                    }
+                };
+                fadeIn();
+                drawingIndex++;
+                setTimeout(animateHeartDrawing, 35);
+            }
+        }
+        
+        function redrawHeart() {
+            gardenCtx.clearRect(0, 0, gardenCanvas.width, gardenCanvas.height);
+            // Add a subtle glow to the drawn heart
+            gardenCtx.shadowBlur = 10;
+            gardenCtx.shadowColor = 'rgba(255, 255, 255, 0.4)';
+            
+            for (let i = 0; i < drawingIndex; i++) {
+                const p = heartPoints[i];
+                if (p.opacity > 0 && flowerImage.complete) {
+                    gardenCtx.save();
+                    gardenCtx.globalAlpha = p.opacity;
+                    gardenCtx.translate(p.x, p.y);
+                    gardenCtx.rotate(p.rotation);
+                    gardenCtx.drawImage(flowerImage, -p.size / 2, -p.size / 2, p.size, p.size);
+                    gardenCtx.restore();
+                }
+            }
+        }
+
+        resizeGardenCanvas();
+        window.addEventListener('resize', resizeGardenCanvas);
+    });
+    </script>
+</body>
+</html>
